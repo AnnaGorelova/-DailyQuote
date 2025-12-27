@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - Настройки</title>
+    <link rel="stylesheet" href="/pages/pages.css">
+    <link rel="stylesheet" href="/pages/profile/profile.css">
+    <script src="/themes/theme-manager.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <img src="/images/logo.png" alt="Логотип" class="logo">
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="page-title">Настройки</h1>
+        
+        <section class="settings-section">
+            <div class="setting-item" data-setting="category">
+                <div class="setting-label">
+                    <img src="/images/choice.png" alt="Выбрано" class="choice-icon">
+                    <span>Категория</span>
+                </div>
+                <div class="setting-value">Любая</div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-option" data-value="Любая">Любая</div>
+                    <div class="dropdown-option" data-value="Любовь">Любовь</div>
+                    <div class="dropdown-option" data-value="Мудрость">Мудрость</div>
+                    <div class="dropdown-option" data-value="Дружба">Дружба</div>
+                </div>
+            </div>
+            
+            <div class="setting-item" data-setting="theme">
+                <div class="setting-label">
+                    <img src="/images/choice.png" alt="Выбрано" class="choice-icon">
+                    <span>Внешний вид</span>
+                </div>
+                <div class="setting-value">Минимализм</div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-option" data-value="theme1">Минимализм</div>
+                    <div class="dropdown-option" data-value="theme2">Мудрость</div>
+                    <div class="dropdown-option" data-value="theme3">Трендовое</div>
+                    <div class="dropdown-option" data-value="theme4">Время</div>
+                    <div class="dropdown-option" data-value="theme5">Расслабление</div>
+                </div>
+            </div>
+            
+            <div class="setting-item" data-setting="source">
+                <div class="setting-label">
+                    <img src="/images/choice.png" alt="Выбрано" class="choice-icon">
+                    <span>Источник</span>
+                </div>
+                <div class="setting-value">Любой</div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-option" data-value="Любой">Любой</div>
+                    <div class="dropdown-option" data-value="Книги">Книги</div>
+                    <div class="dropdown-option" data-value="Фильмы">Фильмы</div>
+                </div>
+            </div>
+            
+            <div class="setting-item" data-setting="period">
+                <div class="setting-label">
+                    <img src="/images/choice.png" alt="Выбрано" class="choice-icon">
+                    <span>Период настройки</span>
+                </div>
+                <div class="setting-value">Постоянно</div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-option" data-value="Постоянно">Постоянно</div>
+                    <div class="dropdown-option" data-value="1 неделя">1 неделя</div>
+                    <div class="dropdown-option" data-value="1 месяц">1 месяц</div>
+                    <div class="dropdown-option" data-value="3 месяца">3 месяца</div>
+                    <div class="dropdown-option" data-value="1 год">1 год</div>
+                    <div class="dropdown-option" data-value="custom">Указать количество...</div>
+                </div>
+            </div>
+        </section>
+
+        <h1 class="page-title">Обзор</h1>
+        <section class="description-section">
+            <p>Этот проект — не просто генератор цитат. Это осознанная альтернатива поверхностному скроллингу, цифровой инструмент для тех, кто ценит глубину и хочет сохранить крупицы мудрости, встречающиеся на пути.</p>
+            
+            <h3>Как это работает:</h3>
+            <p>Каждый день Вас встречает одна цитата.</p>
+            <p>Вместо бездумного "лайка" мы предлагаем осмысленные действия. Под каждой цитатой вас ждут две ключевые кнопки:</p>
+            <ul>
+                <li><strong>Сохранить в коллекцию</strong> - одним нажатием Вы добавляете цитату в постоянную коллекцию, чтобы всегда можно было вернуться к важной для Вас мысли.</li>
+                <li><strong>Поделиться смыслом</strong> - превратите цитату в цифровую открытку. Интерфейс позволяет: скопировать текст, поделиться напрямую в соц сети, сгенерировать красивую картинку с цитатой для сторис.</li>
+            </ul>
+            <p>Личный Кабинет: Место, где ваши мысли обретают структуру - здесь вы не просто зритель, а куратор собственной коллекции. Выбирайте темы: любовь, мудрость, дружба; указывайте источники; настраивайте периодичность: одна в день для ритуала или несколько для вдохновения.</p>
+            <p>Присоединяйтесь. Сделайте паузу для мысли своей новой цифровой привычкой.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <button class="footer-btn" id="favorites-btn">
+            <img src="/images/like.png" alt="Избранное">
+        </button>
+        <button class="footer-btn" id="history-btn">
+            <img src="/images/time.png" alt="История">
+        </button>
+        <button class="footer-btn" id="share-btn">
+            <img src="/images/share.png" alt="Поделиться">
+        </button>
+    </footer>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">
+        <img src="/images/up.png" alt="Наверх">
+    </button>
+
+    <script src="/common.js"></script>
+    <script src="/pages/pages.js"></script>
+ 
+    <script src="/pages/profile/profile.js"></script>
+</body>
+</html>

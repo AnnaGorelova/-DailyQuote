@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История</title>
+    <link rel="stylesheet" href="../pages.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <img src="../../images/logo.png" alt="Логотип" class="logo">
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="page-title">История</h1>
+        
+        <section class="settings-section">
+            <div class="setting-item" data-setting="category">
+                <div class="setting-label">
+                    <img src="../../images/choice.png" alt="Выбрано" class="choice-icon">
+                    <span>Категория</span>
+                </div>
+                <div class="setting-value">Любая</div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-option" data-value="Любая">Любая</div>
+                    <div class="dropdown-option" data-value="Любовь">Любовь</div>
+                    <div class="dropdown-option" data-value="Мудрость">Мудрость</div>
+                    <div class="dropdown-option" data-value="Дружба">Дружба</div>
+                </div>
+            </div>
+            
+            <div class="setting-item" data-setting="source">
+                <div class="setting-label">
+                    <img src="../../images/choice.png" alt="Выбрано" class="choice-icon">
+                    <span>Источник</span>
+                </div>
+                <div class="setting-value">Любой</div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-option" data-value="Любой">Любой</div>
+                    <div class="dropdown-option" data-value="Книги">Книги</div>
+                    <div class="dropdown-option" data-value="Фильмы">Фильмы</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="quotes-section">
+            <div class="quotes-container" id="quotes-container">
+
+            </div>
+        </section>
+            
+    </main>
+
+    <footer class="footer">
+        <button class="footer-btn" id="favorites-btn">
+            <img src="../../images/like.png" alt="Избранное">
+        </button>
+        <button class="footer-btn" id="profile-btn">
+            <img src="../../images/profile.png" alt="Профиль">
+        </button>
+        <button class="footer-btn" id="share-btn">
+            <img src="../../images/share.png" alt="Поделиться">
+        </button>
+    </footer>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">
+        <img src="../../images/up.png" alt="Наверх">
+    </button>
+
+    <script src="/common.js"></script>
+    <script src="../pages.js"></script>
+  
+    <script src="history.js"></script>
+</body>
+</html>

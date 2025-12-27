@@ -1,0 +1,717 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Marck Script;
+}
+
+:root {
+    font-size: 18px;
+}
+
+body {
+    background-color: #f5f5f7;
+    color: #000000;
+    line-height: 1.5;
+    padding-top: 5.5rem;
+    padding-bottom: 6.5rem;
+}
+
+.header {
+    position: fixed;
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 50rem;
+    background-color: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(1rem);
+    border: 2px solid rgba(0, 0, 0, 1);
+    border-radius: 3rem;
+    padding: 0.5rem 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-container {
+    width: 3.75rem;
+    height: 3.75rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    width: 220%;
+    object-fit: contain;
+    display: block;
+}
+
+.main-content {
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 1.25rem;
+    width: 90%;
+}
+
+.page-title {
+    font-size: 2rem;
+    margin: 1.5rem 0;
+    text-align: center;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.footer {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    max-width: 30rem;
+    background-color: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(1rem);
+    border: 2px solid rgba(0, 0, 0, 1);
+    border-radius: 3rem;
+    padding: 0.5rem 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.footer-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex: 1;
+    max-width: 4rem;
+    margin: 0 0.25rem;
+}
+
+.footer-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.footer-btn img {
+    width: 1.5rem;
+    height: 1.5rem;
+    max-width: 100%;
+}
+
+.scroll-top-btn {
+    position: fixed;
+    bottom: 6rem;
+    right: 1.25rem;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 2rem;
+    background-color: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(1rem);
+    border: 2px solid rgba(0, 0, 0, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    z-index: 999;
+}
+
+.scroll-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-top-btn:hover {
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+.scroll-top-btn img {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+    display: block;
+}
+
+.settings-section {
+    background-color: white;
+    border-radius: 0.75rem;
+    padding: 0;
+    margin-bottom: 1.875rem;
+    box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+    position: relative;
+    cursor: pointer;
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item.active {
+    background-color: #f9f9f9;
+}
+
+.setting-item:hover {
+    background-color: #f9f9f9;
+}
+
+.setting-value {
+    color: #86868b;
+    font-size: 0.875rem;
+}
+
+.setting-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+}
+
+.choice-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+}
+
+.share-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.share-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.share-modal-content {
+    position: relative;
+    background-color: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 25rem;
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.2);
+    z-index: 2001;
+}
+
+.share-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.share-modal-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.close-share-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+.close-share-modal:hover {
+    color: #000;
+}
+
+.share-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.share-option {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background: none;
+    border: 1px solid #e0e0e0;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+    text-align: left;
+    width: 100%;
+}
+
+.share-option:hover {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+    transform: translateY(-1px);
+}
+
+.share-option:active {
+    transform: translateY(0);
+}
+
+.copy-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    z-index: 3000;
+    font-size: 1rem;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: white;
+    border: 1px solid #f0f0f0;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    display: none;
+    margin-top: 0.25rem;
+}
+
+.setting-item.active .dropdown-menu {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 25rem;
+    max-height: 70vh;
+    overflow-y: auto;
+    z-index: 1001;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 3rem rgba(0, 0, 0, 0.2);
+    margin-top: 0;
+    display: block;
+}
+
+.dropdown-option {
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid #f9f9f9;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.dropdown-option:hover {
+    background-color: #f5f5f5;
+}
+
+.dropdown-option:last-child {
+    border-bottom: none;
+}
+
+.dropdown-option.selected {
+    background-color: #e8f4fd;
+    color: #007AFF;
+    font-weight: 500;
+}
+
+.dropdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 1000;
+    display: none;
+}
+
+.dropdown-overlay.active {
+    display: block;
+}
+
+body.dropdown-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+.quote-card {
+    background-color: white;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.quote-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.quote-text {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.quote-author {
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.quote-category {
+    display: inline-block;
+    background-color: #f0f0f0;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    color: #666;
+}
+
+.quote-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.quote-action-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.quote-action-btn:hover {
+    background-color: #f5f5f5;
+}
+
+.quote-action-btn img {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.no-quotes-message {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #666;
+}
+
+.no-quotes-message img {
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+@media (max-width: 48rem) {
+    body {
+        padding-top: 5rem;
+        padding-bottom: 6rem;
+    }
+    
+    .header {
+        width: 95%;
+        top: 0.5rem;
+        border-radius: 2.5rem;
+    }
+    
+    .footer {
+        width: 85%;
+        bottom: 0.5rem;
+        border-radius: 2.5rem;
+    }
+    
+    .logo {
+        width: 160%;
+        height: 160%;
+    }
+    
+    .main-content {
+        padding: 0.9375rem;
+        width: 95%;
+    }
+    
+    .setting-item {
+        padding: 0.875rem 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+
+    .description-section {
+        padding: 1.25rem;
+    }
+
+    .footer-btn {
+        padding: 0.4rem 0.8rem;
+        max-width: 3.5rem;
+    }
+    
+    .footer-btn img {
+        width: 1.375rem;
+        height: 1.375rem;
+    }
+    
+    .scroll-top-btn {
+        bottom: 5.5rem;
+        right: 1rem;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 1.75rem;
+    }
+    
+    .scroll-top-btn img {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+    
+    .quote-card {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 30rem) {
+    body {
+        padding-top: 4.5rem;
+        padding-bottom: 5.5rem;
+    }
+    
+    .main-content {
+        padding: 0.625rem;
+    }
+    
+    .logo {
+        width: 150%;
+        height: 150%;
+    }
+    
+    .header {
+        padding: 0.5rem 0;
+        border-radius: 2rem;
+    }
+    
+    .footer {
+        padding: 0.4rem 0;
+        border-radius: 2rem;
+        width: 90%;
+    }
+    
+    .page-title {
+        font-size: 1.375rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    .footer-btn img {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+    
+    .scroll-top-btn {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 1.5rem;
+        bottom: 5rem;
+    }
+    
+    .scroll-top-btn img {
+        width: 1rem;
+        height: 1rem;
+    }
+    
+    .quote-card {
+        padding: 1rem;
+    }
+    
+    .quote-text {
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 90rem) {
+    .main-content {
+        max-width: 60rem;
+    }
+    
+     .description-section {
+        padding: 2rem;
+    }
+
+    .setting-item {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .header {
+        max-width: 60rem;
+    }
+    
+    .footer {
+        max-width: 35rem;
+    }
+    
+    .logo {
+        width: 200%;
+        height: 200%;
+    }
+    
+    .scroll-top-btn {
+        width: 4.5rem;
+        height: 4.5rem;
+        border-radius: 2.25rem;
+    }
+    
+    .scroll-top-btn img {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+}
+
+@media (min-width: 769px) {
+    :root {
+        font-size: 20px;
+    }
+}
+
+body.theme-changing {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.setting-item[data-setting="theme"] .choice-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+@media (min-width: 2500px) {
+    :root {
+        font-size: 30px;
+    }
+
+    .header {
+        width: 85%;
+        padding: 0.375rem 0;
+        border-radius: 2.5rem;
+        top: 0.75rem;
+        min-height: 3.5rem;
+    }
+}
+
+@media (min-width: 3000px) {
+    :root {
+        font-size: 32px;
+    }
+
+    .header {
+        width: 85%;
+        padding: 0.4rem 0;
+    }
+
+     .logo {
+        width: 200%;
+        height: auto;
+    }
+}
+
+@media (min-width: 3500px) {
+    :root {
+        font-size: 36px;
+    }
+}
+
+@media (max-width:  481px) { 
+    .header {
+        width: 85%;
+        padding: 0.375rem 0;
+        border-radius: 2.5rem;
+        top: 0.75rem;
+        min-height: 3.5rem;
+    }
+    
+    .logo-container {
+        width: 3rem;
+        height: 3rem;
+        padding: 0.25rem;
+    }
+    
+    .logo {
+        width: 200%;
+        height: auto;
+    }
+    
+    body {
+        padding-top: 4.5rem;
+    }
+}
+
+@media (max-width: 360px) { 
+    .header {
+        width: 90%;
+        padding: 0.3rem 0;
+        border-radius: 2.2rem;
+        top: 0.5rem;
+        min-height: 3rem;
+    }
+    body {
+        padding-top: 4rem;
+    }
+    
+    .page-title {
+        font-size: 1.25rem;
+        margin: 1rem 0;
+    }
+}
+
+@media (max-width: 320px) { 
+    .header {
+        width: 92%;
+        padding: 0.25rem 0;
+        border-radius: 2rem;
+        top: 0.4rem;
+        min-height: 2.8rem;
+    }
+    
+    body {
+        padding-top: 3.5rem;
+    }
+}

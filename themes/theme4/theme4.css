@@ -1,0 +1,655 @@
+@import url('https://fonts.googleapis.com/css2?family=Underdog&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    overflow-x: hidden;
+    min-height: 220vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Underdog';
+    background-color: #ffffff;
+}
+
+
+.theme4-header {
+    position: absolute;
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 60rem;
+    padding: 0.5rem 1.5rem;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.theme4-header .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; 
+    height: auto;
+    gap: 4rem; 
+}
+
+.theme4-header .header-left {
+    display: flex;
+    gap: 0rem;
+    justify-content: flex-end;
+    flex: 1;
+    margin-top: 0;
+}
+
+.theme4-header .header-right {
+    display: flex;
+    gap: 0rem;
+    justify-content: flex-start;
+    flex: 1;
+    margin-top: 0;
+}
+
+.theme4-header .header-center {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex: 0 0 auto;
+    margin: 0 1rem;
+    margin-top: 3rem; 
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 18.6vw;
+    transform: translate(-50%, -50%);
+    width: 20rem;
+    height: 20rem;
+    background-color: rgba(196, 170, 193, 1);
+    border-radius: 0% 0% 50% 50%;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 0 10px 20px rgba(196, 170, 193, 0.3);
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 59vw;
+    transform: translate(-50%, -50%);
+    width: 20rem;
+    height: 20rem;
+    background-color: rgba(196, 170, 193, 1);
+    border-radius: 0% 0% 50% 50%;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 0 10px 20px rgba(196, 170, 193, 0.3);
+}
+
+.header-rectangle-left,
+.header-rectangle-right {
+    position: absolute;
+    top: 0;
+    width: 8rem;
+    height: 12rem;
+    background-color: rgba(217, 217, 217, 1);
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 1rem;
+}
+
+.header-rectangle-left {
+    left: 25%;
+    border-top: none;
+}
+
+.header-rectangle-right {
+    left: 65%;
+    border-top: none;
+}
+
+.theme4-header .header-center::after {
+    content: '';
+    position: absolute;
+    top: 0; 
+    left: 50%;
+    width: 20rem;
+    height: 6rem;
+    background-image: url('/images/crossbar.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: -10;
+}
+
+.theme4-header .header-center {
+    position: relative;
+    padding-bottom: 30px; 
+}
+
+.main-content {
+    flex: 1 0 auto;
+    max-width: 70rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer {
+    position: absolute;
+    top: 200vh;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: -6vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40rem; 
+    height: 30vh; 
+    background-color: rgba(217, 217, 217, 1);
+    z-index: -1;
+}
+
+.pendulum-rod {
+    position: absolute;
+    background-color: rgba(154, 134, 108, 1);
+    z-index: -100 !important;
+}
+
+.pendulum-rod.left {
+    width: 4px;
+}
+
+.pendulum-rod.right {
+    width: 4px;
+}
+
+.pendulum-rod.center {
+    width: 4px;
+}
+
+.pendulum-button {
+    position: absolute;
+    top: 170vh;
+    transform: translateY(-50%);
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    background-color: rgba(208, 185, 155, 1);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+}
+
+.pendulum-button.favorite {
+    left: 40%;
+}
+
+.pendulum-button.copy {
+    right: 40%;
+}
+
+.pendulum-counter {
+    position: absolute;
+    top: 150vh;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    min-height: 80px;
+    background-color: rgba(208, 185, 155, 1);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    z-index: 1001;
+    padding: 1.5rem 0.2rem;
+}
+
+.counter-time {
+    font-family: 'Underdog' !important;
+    font-size: 1.8rem !important;
+    color: #000000 !important;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.counter-time span {
+    display: block;
+}
+
+.quote-text,
+.quote-author,
+.quote-category,
+.quote-source,
+.date-display {
+    font-family: 'Underdog' !important;
+}
+
+.quote-text {
+    font-size: 1.4rem;
+    color: #000000;
+}
+
+.quote-card {
+    margin-top: 35vh;
+    margin-bottom: 25vh;
+    background-color: rgba(208, 185, 155, 1) !important;
+    border: 2rem solid rgba(154, 134, 108, 1) !important;
+    box-shadow: none !important;
+    padding: 8rem 8rem !important;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-clock-button-left,
+.footer-clock-button-right {
+    position: absolute;
+    top: 190vh;
+    width: 8vw;
+    height: 8vw;
+    background-image: url('/images/buttonclock.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 1;
+    cursor: pointer;
+    transition: top 0.5s ease;
+}
+
+.footer-clock-button-left.up,
+.footer-clock-button-right.up {
+    top: 187vh !important;
+}
+
+.footer-clock-button-left.down,
+.footer-clock-button-right.down {
+    top: 190vh !important;
+}
+
+.footer-clock-button-left {
+    left: calc(50% - 10rem);
+    transform: translateX(-50%);
+}
+
+.footer-clock-button-right {
+    right: calc(50% - 10rem);
+    transform: translateX(50%);
+}
+
+.pendulum-rod {
+    position: absolute;
+    background-color: rgba(154, 134, 108, 1);
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.pendulum-rod.left {
+    width: 4px;
+}
+
+.pendulum-rod.right {
+    width: 4px;
+}
+
+.pendulum-rod.center {
+    width: 4px;
+}
+
+.counter-hours,
+.counter-minutes,
+.counter-seconds {
+    font-family: 'Underdog', sans-serif !important;
+    font-size: 2.2rem !important;
+    font-weight: bold !important;
+    color: #000000 !important;
+}
+
+.counter-time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.counter-time span {
+    display: block;
+}
+
+@media (max-width: 1000px) {
+    .logo {
+        width: 250%;
+    }
+
+    .header::after {
+        left: 16%;
+        width: 16rem;
+        height: 16rem;
+    }
+
+    .header::before {
+        left: 84%;
+        width: 16rem;
+        height: 16rem;
+    }
+
+    .theme4-header .header-container {
+        gap: 8rem; 
+    }
+
+    .theme4-header .header-left {
+        gap: 1rem;
+    }
+
+    .theme4-header .header-right {
+        gap: 1rem;
+    }
+
+    .theme4-header .header-center::after {
+        transform: translate(-52%, 0%);
+        width: 65vw;
+        height: 14vh; 
+    }
+
+    .header-rectangle-left {
+        left: 18%;
+        width: 6rem;
+        height: 10rem;
+    }
+
+    .header-rectangle-right {
+        left: 70%;
+        width: 6rem;
+        height: 10rem;
+    }
+
+    .footer::before {
+        width: 70vw; 
+        height: 30vh; 
+    }
+
+    .pendulum-button.favorite {
+        left: calc(50% - 11.5rem);
+    }
+
+    .pendulum-button.copy {
+        right: calc(50% - 11.5rem);
+    }
+
+    .footer-clock-button-left {
+        left: calc(50% - 10rem);
+        transform: translate(-50%, 18%);
+    }
+
+    .footer-clock-button-right {
+        right: calc(50% - 10rem);
+        transform: translate(50%, 18%);
+    }
+
+    .footer-clock-button-left.up,
+    .footer-clock-button-right.up {
+        top: 186vh !important;
+    }
+
+    .footer-left {
+        margin-left: 3rem;
+        transform: scale(1.1) translateY(-30%);
+    }
+
+    .footer-right {
+        margin-right: 1rem;
+        font-size: 1rem;
+    }
+
+}
+
+@media (min-width: 1000px) and (max-width: 1250px) {
+    .logo {
+        margin-top: 1rem;
+        width: 360%;
+    }
+
+    .header::after {
+        left: 16%;
+        width: 18rem;
+        height: 18rem;
+    }
+
+    .header::before {
+        left: 84%;
+        width: 18rem;
+        height: 18rem;
+    }
+
+    .theme4-header .header-container {
+        gap: 11rem; 
+    }
+
+    .theme4-header .header-left {
+        gap: 2rem;
+    }
+
+    .theme4-header .header-right {
+        gap: 2rem;
+    }
+
+    .theme4-header .header-center::after {
+        transform: translate(-52%, 10%);
+        width: 65vw;
+        height: 14vh; 
+    }
+
+    .header-rectangle-left {
+        left: 18%;
+    }
+
+    .header-rectangle-right {
+        left: 70%;
+    }
+
+    .footer::before {
+        width: 60vw; 
+        height: 30vh; 
+    }
+
+    .pendulum-button.favorite {
+        left: calc(50% - 11.5rem);
+    }
+
+    .pendulum-button.copy {
+        right: calc(50% - 11.5rem);
+    }
+
+    .footer-clock-button-left {
+        left: calc(50% - 12rem);
+        transform: translate(-50%, 4%);
+    }
+
+    .footer-clock-button-right {
+        right: calc(50% - 12rem);
+        transform: translate(50%, 4%);
+    }
+
+    .footer-clock-button-left.up,
+    .footer-clock-button-right.up {
+        top: 186vh !important;
+    }
+
+    .footer-left {
+        margin-left: 6rem;
+        transform: scale(1.2) translateY(-30%);
+    }
+
+    .footer-right {
+        margin-right: 3rem;
+        font-size: 1rem;
+    }
+
+}
+
+@media (min-width: 1250px) and (max-width: 1500px) {
+    .theme4-header .header-container {
+    gap: 2rem; 
+}
+
+    .logo {
+        margin-top: 1rem;
+        width: 380%;
+    }
+
+    .header::after {
+        left: 14%;
+    }
+
+    .header::before {
+        left: 84%;
+    }
+
+    .theme4-header .header-container {
+        gap: 15rem; 
+    }
+
+    .theme4-header .header-left {
+        gap: 2rem;
+    }
+
+    .theme4-header .header-right {
+        transform: translate(-10%);
+        gap: 2rem;
+    }
+
+    .theme4-header .header-center::after {
+        transform: translate(-52%, 10%);
+        width: 70vw;
+        height: 14vh; 
+    }
+
+    .header-rectangle-left {
+        left: 18%;
+    }
+
+    .header-rectangle-right {
+        left: 70%;
+    }
+
+    .footer::before {
+        width: 60vw; 
+        height: 30vh; 
+    }
+
+    .pendulum-button.favorite {
+        left: calc(50% - 11rem);
+    }
+
+    .pendulum-button.copy {
+        right: calc(50% - 11rem);
+    }
+
+    .footer-clock-button-left {
+        left: calc(50% - 15rem);
+        transform: translate(-50%, -4%);
+    }
+
+    .footer-clock-button-right {
+        right: calc(50% - 15rem);
+        transform: translate(50%, -4%);
+    }
+
+    .footer-clock-button-left.up,
+    .footer-clock-button-right.up {
+        top: 184vh !important;
+    }
+
+    .footer-left {
+        margin-left: 8rem;
+        transform: scale(1.2) translateY(-30%);
+    }
+
+    .footer-right {
+        margin-right: 4rem;
+        font-size: 1.3rem;
+    }
+
+}
+
+@media (min-width: 1500px) and (max-width: 2000px) {
+    .logo {
+        margin-top: 3rem;
+        width: 420%;
+    }
+
+    .header::after {
+        left: 15%;
+    }
+
+    .header::before {
+        left: 85%;
+    }
+
+    .theme4-header .header-container {
+        gap: 15rem; 
+    }
+
+    .theme4-header .header-left {
+        gap: 2rem;
+    }
+
+    .theme4-header .header-right {
+        transform: translate(-10%);
+        gap: 2rem;
+    }
+
+    .theme4-header .header-center::after {
+        top: 0; 
+        left: 0;
+        transform: translate(-49%);
+        width: 50vw;
+        height: 10vw; 
+    }
+
+    .footer::before {
+        width: 60vw; 
+        height: 30vh; 
+    }
+
+    .pendulum-button.favorite {
+        left: calc(50% - 12rem);
+    }
+
+    .pendulum-button.copy {
+        right: calc(50% - 12rem);
+    }
+
+    .footer-clock-button-left {
+        left: calc(50% - 20rem);
+        transform: translate(-50%, -10%);
+    }
+
+    .footer-clock-button-right {
+        right: calc(50% - 20rem);
+        transform: translate(50%, -10%);
+    }
+
+    .footer-clock-button-left.up,
+    .footer-clock-button-right.up {
+        top: 182vh !important;
+    }
+
+    .footer-left {
+        margin-left: 12rem;
+        transform: scale(1.5) translateY(-50%);
+    }
+
+    .footer-right {
+        margin-right: 6rem;
+        font-size: 1.5rem;
+    }
+
+}

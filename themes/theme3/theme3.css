@@ -1,0 +1,358 @@
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 180vh;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1 0 auto;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    text-align: center;
+}
+
+.footer {
+    position: absolute;
+    top: 208vh;
+}
+
+.theme3-bg-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    margin: 2rem 0;
+    overflow: visible;
+}
+
+.theme3-bg-image {
+    position: absolute;
+    top: 40vh;
+    left: 0;
+    width: 100vw;
+    height: 100%;
+    background-image: url('/images/background.png');
+    background-size: 100vw 150vh; 
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.theme3-curves-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    width: auto;
+    height: auto;
+}
+
+.theme3-curve-above {
+    position: absolute;
+    top: 80vh;
+    left: 70%;
+    transform: translateX(-50%) rotate(2deg);
+    width: 300vw;
+    height: auto;
+    aspect-ratio: 1920 / 150;
+    background-image: url('/images/curveabove.png');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center top;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.theme3-curve-middle {
+    position: absolute;
+    top: 108vh;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(10deg);
+    width: 250vw; 
+    height: auto;
+    aspect-ratio: 1920 / 200; 
+    background-image: url('/images/curvemiddle.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.theme3-curve-bottom {
+    position: absolute;
+    top: 100vh;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 885vw; 
+    height: auto;
+    aspect-ratio: 1920 / 150; 
+    background-image: url('/images/curvebottom.png');
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.theme3-elements-container {
+    position: fixed;
+    top: 0; 
+    width: 100%;
+    height: 100%;
+    z-index: 9999; 
+    pointer-events: none; 
+}
+
+.progress-text {
+    font-family: 'NauryzRedKeds', sans-serif;
+    font-weight: 500 ;
+    color: #000000 ;
+    position: absolute ;
+    top: 100vh ;
+    right: 8vw ;
+    transform: translateY(-50%) ;
+    z-index: 100000 ;
+    padding: 1rem 1rem ;
+    min-width: 6rem ;
+    text-align: center ;
+    display: block ;
+    visibility: visible ;
+    opacity: 1;
+}
+
+.theme3-favorite-btn {
+    position: absolute ;
+    left: 15%;
+    top: 128vh;
+    transform: translateY(-50%);
+    width: 13rem;
+    height: 13rem;
+    background-image: url('/images/like3d.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+
+.theme3-favorite-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.theme3-share-btn {
+    position: absolute;
+    right: 15%;
+    top: 147vh;
+    transform: translateY(-50%);
+    width: 13rem;
+    height: 13rem;
+    background-image: url('/images/download3d.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+
+.theme3-share-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.theme3-decoration {
+    position: absolute;
+    top: 17vh;
+    right: 0;
+    width: 85%;
+    height: 300px;
+    background-image: url('/images/curvetop.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right top;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.quote-text,
+.quote-author,
+.quote-category,
+.quote-source,
+.date-display {
+    font-family: 'NauryzRedKeds', sans-serif;
+}
+
+.quote-text {
+    font-size: 1.4rem;
+    line-height: 1.5;
+    color: rgba(75, 114, 80, 1);
+}
+
+.quote-card {
+    margin-top: 35vh;
+    margin-bottom: 35vh;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 2rem 1rem !important;
+    position: relative;
+    z-index: 5; 
+}
+
+.quote-author {
+    font-family: 'NauryzRedKeds', sans-serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.quote-meta {
+    font-family: 'NauryzRedKeds', sans-serif;
+    font-size: 0.9rem;
+}
+
+.quote-actions {
+    display: none !important;
+}
+
+@media (max-width: 2000px) {
+
+    .footer {
+        top: 275vh;
+        padding-bottom: 10vh;
+    }
+
+    .footer-logo .logo {
+        width: 550%;
+    }
+
+    .footer-right {
+        font-size: 2rem;
+    }
+
+     .header {
+        transform: translate(-50%, 40%) scale(1.5);
+        width: 130%;
+    }
+        
+    .theme3-bg-image {
+        top: 90vh;
+    }
+
+    .theme3-curve-above {
+        top: 125vh;
+        left: 80vw;
+        width: 260vw;
+        background-size: 60% 70%; 
+    }
+
+    .theme3-curve-middle {
+        top: 175vh;
+        left: 30vw;
+        width: 450vw;
+        background-size: 40% 70%; 
+    }
+
+    .theme3-curve-bottom {
+        top: 130vh;
+        left: 80vw;
+        width: 550vw;
+        background-size: 40% 100%; 
+    }
+
+    .progress-text {
+        top: 160vh ;
+        right: 8vw;
+        font-size: 10rem;
+    }
+
+    .theme3-favorite-btn {
+        top: 180vh;
+        width: 15rem;
+        height: 15rem;
+    }
+
+    .theme3-share-btn {
+        top: 205vh;
+        width: 15rem;
+        height: 15rem;
+    }
+
+    .theme3-decoration {
+        top: 18vh;
+        width: 85%;
+        height: 20rem;
+        background-size: 100% 50%;
+    }
+
+    .quote-card {
+        margin-top: 50vh;
+    }
+}
+
+@media (max-width: 1630px) {
+    .footer {
+        top: 275vh;
+        padding-bottom: 20vh;
+    }
+
+    .footer-logo .logo {
+        width: 500%;
+    }
+
+    .theme3-curve-above {
+        top: 140vh;
+        left: 80vw;
+        width: 260vw;
+        background-size: 60% 70%; 
+    }
+    .progress-text {
+        font-size: 8rem;
+    }
+}
+
+@media (max-width: 1210px) {
+    .theme3-curve-above {
+        top: 145vh;
+        left: 80vw;
+        width: 280vw;
+        background-size: 60% 70%; 
+    }
+
+    .theme3-curve-bottom {
+        top: 150vh;
+        left: 80vw;
+        width: 550vw;
+        background-size: 50% 100%; 
+    }
+
+     .footer {
+        top: 265vh;
+        padding-bottom: 20vh;
+    }
+
+    .footer-logo .logo {
+        width: 400%;
+    }
+
+    .footer-right {
+        font-size: 1.6rem;
+    }
+
+    .progress-text {
+        font-size: 6rem;
+    }
+}
